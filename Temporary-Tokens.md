@@ -12,9 +12,9 @@ The "global-infos" database is shared across all the instances, and access is no
 The temporary token's database entry contains following attributes:
 
 - `id`: this is the database id of the token's entry. Automatically generated, and won't be used by other services.
-- `token`: TODO
-- `expiration`: TODO
-- `purpose`: TODO
-- `userID`: TODO
-- `info`: TODO
-- `instanceID`: TODO
+- `token <string>`: the actual string value that will be given out (e.g. sent by email, appended to an URL).
+- `expiration <int64>`: timestamp (POSIX) after that the token is not valid any more, and can be removed from the database.
+- `purpose <string>`: this string defines for what the token was created. It can be used to assign a specific task to a token (e.g. survey-assignement, invitation-link), or retrieve tokens of a user for a given purpose. 
+- `userID <string>`: user ID of the person this token is valid for. Can be used for example to temporary login user, for filling out the survey - or assign survey to a person.
+- `info <string>`: TODO
+- `instanceID <string>`: TODO
